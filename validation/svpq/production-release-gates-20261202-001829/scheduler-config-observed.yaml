@@ -1,0 +1,20 @@
+﻿apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+profiles:
+  - schedulerName: "gpu-scheduler"
+extenders:
+  - urlPrefix: "https://10.96.201.242:8888"
+    filterVerb: filter
+    prioritizeVerb: prioritize
+    weight: 5
+    httpTimeout: 5s
+    nodeCacheCapable: false
+    ignorable: false
+    tlsConfig:
+      insecure: false
+      caFile: /etc/kubernetes/chrono-tls/ca.crt
+      certFile: /etc/kubernetes/chrono-tls/scheduler.crt
+      keyFile: /etc/kubernetes/chrono-tls/scheduler.key
+    managedResources:
+      - name: "nvidia.com/gpu"
+        ignoredByScheduler: false

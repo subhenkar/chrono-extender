@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: chrono-gpu-smoke-pod
+  namespace: chrono-test
+  labels:
+    app: chrono-gpu-smoke
+spec:
+  schedulerName: gpu-scheduler
+  restartPolicy: Never
+  containers:
+    - name: gpu-test-worker
+      image: localhost:5001/chrono/placement-webhook:1.0.0
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-c", "import time; time.sleep(300)"]
+      resources:
+        requests:
+          nvidia.com/gpu: "1"
+        limits:
+          nvidia.com/gpu: "1"

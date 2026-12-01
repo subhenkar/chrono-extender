@@ -1,0 +1,18 @@
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+clientConnection:
+  kubeconfig: /etc/kubernetes/scheduler.conf
+profiles:
+  - schedulerName: "default-scheduler"
+  - schedulerName: "gpu-scheduler"
+extenders:
+  - urlPrefix: "http://10.96.201.242:8888"
+    filterVerb: filter
+    prioritizeVerb: prioritize
+    weight: 5
+    httpTimeout: 5s
+    nodeCacheCapable: false
+    ignorable: false
+    managedResources:
+      - name: "nvidia.com/gpu"
+        ignoredByScheduler: false

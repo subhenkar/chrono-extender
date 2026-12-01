@@ -1,0 +1,141 @@
+﻿---
+# Source: placement-webhook/templates/scheduler-config.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chrono-placement-webhook-scheduler-config
+  namespace: chrono-system
+  labels:
+    helm.sh/chart: placement-webhook-1.0.0
+    app.kubernetes.io/name: placement-webhook
+    app.kubernetes.io/instance: chrono
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    chrono.ensuc.io/activation-note: "Creating this ConfigMap does not activate kube-scheduler; mount and pass --config to kube-scheduler."
+data:
+  kube-scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    profiles:
+      - schedulerName: "gpu-scheduler"
+    extenders:
+      - urlPrefix: "http://chrono-placement-webhook.chrono-system.svc:8888"
+        filterVerb: filter
+        prioritizeVerb: prioritize
+        weight: 5
+        httpTimeout: 5s
+        nodeCacheCapable: false
+        ignorable: false
+        managedResources:
+          - name: "nvidia.com/gpu"
+            ignoredByScheduler: false
+---
+# Source: placement-webhook/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: chrono-placement-webhook
+  namespace: chrono-system
+  labels:
+    helm.sh/chart: placement-webhook-1.0.0
+    app.kubernetes.io/name: placement-webhook
+    app.kubernetes.io/instance: chrono
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8888
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: placement-webhook
+    app.kubernetes.io/instance: chrono
+
+---
+# Source: placement-webhook/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chrono-placement-webhook
+  namespace: chrono-system
+  labels:
+    helm.sh/chart: placement-webhook-1.0.0
+    app.kubernetes.io/name: placement-webhook
+    app.kubernetes.io/instance: chrono
+    app.kubernetes.io/version: "1.0.0"
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: placement-webhook
+      app.kubernetes.io/instance: chrono
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: placement-webhook
+        app.kubernetes.io/instance: chrono
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chrono
+          image: "chrono/placement-webhook:1.0.0"
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 10001
+            runAsNonRoot: true
+            runAsUser: 10001
+          ports:
+            - name: http
+              containerPort: 8888
+              protocol: TCP
+          env:
+            - name: CHRONO_HOST
+              value: "0.0.0.0"
+            - name: CHRONO_PORT
+              value: "8888"
+            - name: CHRONO_GPU_RESOURCE_NAME
+              value: "nvidia.com/gpu"
+            - name: CHRONO_SCORING_POLICY
+              value: "capacity-binpack"
+            - name: CHRONO_MAX_REQUEST_BYTES
+              value: "1.048576e+06"
+            - name: CHRONO_LOG_LEVEL
+              value: "INFO"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 64Mi

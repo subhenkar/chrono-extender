@@ -1,0 +1,22 @@
+Chrono placement-webhook has been installed in namespace "{{ .Release.Namespace }}".
+
+1. Service endpoint:
+   {{ include "placement-webhook.serviceUrl" . }}
+
+2. Health probes:
+   Liveness:  GET /healthz
+   Readiness: GET /readyz
+
+3. Scheduler configuration:
+{{- if .Values.scheduler.configMap.create }}
+   A KubeSchedulerConfiguration artifact was rendered into ConfigMap:
+   {{ include "placement-webhook.schedulerConfigMapName" . }} (namespace: {{ .Release.Namespace }})
+{{- else }}
+   ConfigMap rendering is disabled; use scheduler/kube-scheduler-config.yaml.
+{{- end }}
+
+IMPORTANT:
+   Installing this Helm chart does NOT automatically configure or restart
+   kube-scheduler. To activate the "{{ .Values.scheduler.schedulerName }}" profile,
+   mount the rendered KubeSchedulerConfiguration into your kube-scheduler
+   process and pass it via --config (see scheduler/README.md).

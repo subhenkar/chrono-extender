@@ -1,0 +1,734 @@
+﻿CHRONO CLUSTER VALIDATION REPORT
+Generated: 2026-12-01 20:34:22
+Working directory: C:\ENSUC\chrono-extender
+
+========== KUBECTL CONTEXT ==========
+kind-chrono-part3
+
+
+========== CLUSTER INFO ==========
+Kubernetes control plane is running at https://127.0.0.1:51729
+CoreDNS is running at https://127.0.0.1:51729/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+
+========== NODES ==========
+NAME                         STATUS     ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+chrono-part3-control-plane   NotReady   control-plane   8m3s    v1.34.0   172.18.0.4    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.1-microsoft-standard-WSL2   containerd://2.1.3
+chrono-part3-worker          NotReady   <none>          7m51s   v1.34.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.1-microsoft-standard-WSL2   containerd://2.1.3
+chrono-part3-worker2         NotReady   <none>          7m51s   v1.34.0   172.18.0.3    <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.1-microsoft-standard-WSL2   containerd://2.1.3
+
+
+========== ALL PODS ==========
+NAMESPACE            NAME                                                 READY   STATUS    RESTARTS   AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+kube-system          coredns-66bc5c9577-mk7br                             0/1     Pending   0          7m53s   <none>       <none>                       <none>           <none>
+kube-system          coredns-66bc5c9577-qjw5n                             0/1     Pending   0          7m53s   <none>       <none>                       <none>           <none>
+kube-system          etcd-chrono-part3-control-plane                      1/1     Running   0          8m      172.18.0.4   chrono-part3-control-plane   <none>           <none>
+kube-system          kindnet-2mmjk                                        0/1     Pending   0          7m51s   <none>       <none>                       <none>           <none>
+kube-system          kindnet-9pczn                                        0/1     Pending   0          7m53s   <none>       <none>                       <none>           <none>
+kube-system          kindnet-hpnxs                                        0/1     Pending   0          7m51s   <none>       <none>                       <none>           <none>
+kube-system          kube-apiserver-chrono-part3-control-plane            1/1     Running   0          8m      172.18.0.4   chrono-part3-control-plane   <none>           <none>
+kube-system          kube-controller-manager-chrono-part3-control-plane   1/1     Running   0          8m      172.18.0.4   chrono-part3-control-plane   <none>           <none>
+kube-system          kube-proxy-9nlgc                                     0/1     Pending   0          7m51s   <none>       <none>                       <none>           <none>
+kube-system          kube-proxy-fqh5s                                     0/1     Pending   0          7m51s   <none>       <none>                       <none>           <none>
+kube-system          kube-proxy-x826c                                     0/1     Pending   0          7m53s   <none>       <none>                       <none>           <none>
+kube-system          kube-scheduler-chrono-part3-control-plane            1/1     Running   0          8m      172.18.0.4   chrono-part3-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-7b8c8ddbd6-lffwz              0/1     Pending   0          7m53s   <none>       <none>                       <none>           <none>
+
+
+========== RECENT KUBERNETES EVENTS ==========
+NAMESPACE            LAST SEEN   TYPE      REASON                    OBJECT                                                   MESSAGE
+default              8m7s        Normal    Starting                  node/chrono-part3-control-plane                          Starting kubelet.
+default              8m7s        Normal    NodeHasSufficientMemory   node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasSufficientMemory
+default              8m7s        Normal    NodeHasNoDiskPressure     node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasNoDiskPressure
+default              8m7s        Normal    NodeHasSufficientPID      node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasSufficientPID
+default              8m7s        Normal    NodeAllocatableEnforced   node/chrono-part3-control-plane                          Updated Node Allocatable limit across pods
+kube-system          8m6s        Normal    Pulled                    pod/kube-apiserver-chrono-part3-control-plane            Container image "registry.k8s.io/kube-apiserver:v1.34.0" already present on machine
+kube-system          8m6s        Normal    Pulled                    pod/etcd-chrono-part3-control-plane                      Container image "registry.k8s.io/etcd:3.6.4-0" already present on machine
+kube-system          8m6s        Normal    Created                   pod/kube-apiserver-chrono-part3-control-plane            Created container: kube-apiserver
+kube-system          8m6s        Normal    Started                   pod/kube-controller-manager-chrono-part3-control-plane   Started container kube-controller-manager
+kube-system          8m6s        Normal    Pulled                    pod/kube-controller-manager-chrono-part3-control-plane   Container image "registry.k8s.io/kube-controller-manager:v1.34.0" already present on machine
+kube-system          8m6s        Normal    Started                   pod/kube-scheduler-chrono-part3-control-plane            Started container kube-scheduler
+kube-system          8m6s        Normal    Created                   pod/kube-scheduler-chrono-part3-control-plane            Created container: kube-scheduler
+kube-system          8m6s        Normal    Pulled                    pod/kube-scheduler-chrono-part3-control-plane            Container image "registry.k8s.io/kube-scheduler:v1.34.0" already present on machine
+kube-system          8m6s        Normal    Created                   pod/kube-controller-manager-chrono-part3-control-plane   Created container: kube-controller-manager
+kube-system          8m5s        Normal    Started                   pod/kube-apiserver-chrono-part3-control-plane            Started container kube-apiserver
+kube-system          8m4s        Normal    Created                   pod/etcd-chrono-part3-control-plane                      Created container: etcd
+kube-system          8m4s        Normal    Started                   pod/etcd-chrono-part3-control-plane                      Started container etcd
+default              8m          Normal    NodeAllocatableEnforced   node/chrono-part3-control-plane                          Updated Node Allocatable limit across pods
+default              8m          Normal    NodeHasSufficientPID      node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasSufficientPID
+default              8m          Normal    NodeHasNoDiskPressure     node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasNoDiskPressure
+default              8m          Normal    NodeHasSufficientMemory   node/chrono-part3-control-plane                          Node chrono-part3-control-plane status is now: NodeHasSufficientMemory
+default              8m          Normal    Starting                  node/chrono-part3-control-plane                          Starting kubelet.
+kube-system          7m59s       Normal    LeaderElection            lease/kube-controller-manager                            chrono-part3-control-plane_d66cc7dd-dcef-4a3a-a250-532609d58b74 became leader
+kube-system          7m59s       Warning   Unhealthy                 pod/kube-scheduler-chrono-part3-control-plane            Readiness probe failed: HTTP probe failed with statuscode: 500
+kube-system          7m58s       Normal    LeaderElection            lease/kube-scheduler                                     chrono-part3-control-plane_0b6f0256-b975-4725-b64a-4b3c334f72a8 became leader
+kube-system          7m54s       Warning   NodeNotReady              pod/kube-controller-manager-chrono-part3-control-plane   Node is not ready
+default              7m54s       Normal    RegisteredNode            node/chrono-part3-control-plane                          Node chrono-part3-control-plane event: Registered Node chrono-part3-control-plane in Controller
+kube-system          7m53s       Normal    SuccessfulCreate          replicaset/coredns-66bc5c9577                            Created pod: coredns-66bc5c9577-mk7br
+kube-system          7m53s       Normal    SuccessfulCreate          daemonset/kube-proxy                                     Created pod: kube-proxy-x826c
+kube-system          7m53s       Normal    SuccessfulCreate          daemonset/kindnet                                        Created pod: kindnet-9pczn
+local-path-storage   7m53s       Normal    ScalingReplicaSet         deployment/local-path-provisioner                        Scaled up replica set local-path-provisioner-7b8c8ddbd6 from 0 to 1
+local-path-storage   7m53s       Normal    SuccessfulCreate          replicaset/local-path-provisioner-7b8c8ddbd6             Created pod: local-path-provisioner-7b8c8ddbd6-lffwz
+kube-system          7m53s       Normal    SuccessfulCreate          replicaset/coredns-66bc5c9577                            Created pod: coredns-66bc5c9577-qjw5n
+kube-system          7m53s       Normal    ScalingReplicaSet         deployment/coredns                                       Scaled up replica set coredns-66bc5c9577 from 0 to 2
+default              7m52s       Normal    Starting                  node/chrono-part3-worker                                 Starting kubelet.
+default              7m51s       Normal    NodeAllocatableEnforced   node/chrono-part3-worker                                 Updated Node Allocatable limit across pods
+default              7m51s       Normal    NodeHasNoDiskPressure     node/chrono-part3-worker                                 Node chrono-part3-worker status is now: NodeHasNoDiskPressure
+default              7m51s       Normal    NodeHasSufficientMemory   node/chrono-part3-worker2                                Node chrono-part3-worker2 status is now: NodeHasSufficientMemory
+default              7m51s       Normal    Starting                  node/chrono-part3-worker2                                Starting kubelet.
+kube-system          7m51s       Normal    SuccessfulCreate          daemonset/kindnet                                        Created pod: kindnet-hpnxs
+default              7m51s       Normal    NodeHasSufficientPID      node/chrono-part3-worker2                                Node chrono-part3-worker2 status is now: NodeHasSufficientPID
+kube-system          7m51s       Normal    SuccessfulCreate          daemonset/kube-proxy                                     Created pod: kube-proxy-fqh5s
+kube-system          7m51s       Normal    SuccessfulCreate          daemonset/kube-proxy                                     Created pod: kube-proxy-9nlgc
+default              7m51s       Normal    NodeAllocatableEnforced   node/chrono-part3-worker2                                Updated Node Allocatable limit across pods
+default              7m51s       Normal    NodeHasSufficientPID      node/chrono-part3-worker                                 Node chrono-part3-worker status is now: NodeHasSufficientPID
+default              7m51s       Normal    NodeHasNoDiskPressure     node/chrono-part3-worker2                                Node chrono-part3-worker2 status is now: NodeHasNoDiskPressure
+default              7m51s       Normal    NodeHasSufficientMemory   node/chrono-part3-worker                                 Node chrono-part3-worker status is now: NodeHasSufficientMemory
+kube-system          7m51s       Normal    SuccessfulCreate          daemonset/kindnet                                        Created pod: kindnet-2mmjk
+default              7m49s       Normal    RegisteredNode            node/chrono-part3-worker2                                Node chrono-part3-worker2 event: Registered Node chrono-part3-worker2 in Controller
+default              7m49s       Normal    RegisteredNode            node/chrono-part3-worker                                 Node chrono-part3-worker event: Registered Node chrono-part3-worker in Controller
+
+
+========== CONTROL PLANE NODE DESCRIPTION ==========
+Name:               chrono-part3-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=chrono-part3-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Tue, 01 Dec 2026 20:26:19 +0530
+Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+                    node.kubernetes.io/not-ready:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  chrono-part3-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Tue, 01 Dec 2026 20:34:21 +0530
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Tue, 01 Dec 2026 20:33:50 +0530   Tue, 01 Dec 2026 20:26:17 +0530   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Tue, 01 Dec 2026 20:33:50 +0530   Tue, 01 Dec 2026 20:26:17 +0530   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Tue, 01 Dec 2026 20:33:50 +0530   Tue, 01 Dec 2026 20:26:17 +0530   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            False   Tue, 01 Dec 2026 20:33:50 +0530   Tue, 01 Dec 2026 20:26:17 +0530   KubeletNotReady              container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+Addresses:
+  InternalIP:  172.18.0.4
+  Hostname:    chrono-part3-control-plane
+Capacity:
+  cpu:                12
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7963284Ki
+  pods:               110
+Allocatable:
+  cpu:                12
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7963284Ki
+  pods:               110
+System Info:
+  Machine ID:                 6b6a1ad98a6b445fb399c00e88669607
+  System UUID:                6b6a1ad98a6b445fb399c00e88669607
+  Boot ID:                    29a59ede-9503-41ef-83ea-501535d7e4ad
+  Kernel Version:             6.18.33.1-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 12 (bookworm)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.1.3
+  Kubelet Version:            v1.34.0
+  Kube-Proxy Version:         
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/chrono-part3/chrono-part3-control-plane
+Non-terminated Pods:          (4 in total)
+  Namespace                   Name                                                  CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                  ------------  ----------  ---------------  -------------  ---
+  kube-system                 etcd-chrono-part3-control-plane                       100m (0%)     0 (0%)      100Mi (1%)       0 (0%)         8m
+  kube-system                 kube-apiserver-chrono-part3-control-plane             250m (2%)     0 (0%)      0 (0%)           0 (0%)         8m
+  kube-system                 kube-controller-manager-chrono-part3-control-plane    200m (1%)     0 (0%)      0 (0%)           0 (0%)         8m
+  kube-system                 kube-scheduler-chrono-part3-control-plane             100m (0%)     0 (0%)      0 (0%)           0 (0%)         8m
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                650m (5%)   0 (0%)
+  memory             100Mi (1%)  0 (0%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+Events:
+  Type    Reason                   Age                  From             Message
+  ----    ------                   ----                 ----             -------
+  Normal  Starting                 8m7s                 kubelet          Starting kubelet.
+  Normal  NodeHasSufficientMemory  8m7s (x8 over 8m7s)  kubelet          Node chrono-part3-control-plane status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    8m7s (x8 over 8m7s)  kubelet          Node chrono-part3-control-plane status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     8m7s (x7 over 8m7s)  kubelet          Node chrono-part3-control-plane status is now: NodeHasSufficientPID
+  Normal  NodeAllocatableEnforced  8m7s                 kubelet          Updated Node Allocatable limit across pods
+  Normal  Starting                 8m                   kubelet          Starting kubelet.
+  Normal  NodeAllocatableEnforced  8m                   kubelet          Updated Node Allocatable limit across pods
+  Normal  NodeHasSufficientMemory  8m                   kubelet          Node chrono-part3-control-plane status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    8m                   kubelet          Node chrono-part3-control-plane status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     8m                   kubelet          Node chrono-part3-control-plane status is now: NodeHasSufficientPID
+  Normal  RegisteredNode           7m54s                node-controller  Node chrono-part3-control-plane event: Registered Node chrono-part3-control-plane in Controller
+
+
+========== KUBE-SCHEDULER POD ==========
+NAME                                        READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+kube-scheduler-chrono-part3-control-plane   1/1     Running   0          8m    172.18.0.4   chrono-part3-control-plane   <none>           <none>
+
+
+========== KUBE-SCHEDULER LOGS ==========
+I1201 14:56:17.829910       1 serving.go:386] Generated self-signed cert in-memory
+W1201 14:56:19.721416       1 requestheader_controller.go:204] Unable to get configmap/extension-apiserver-authentication in kube-system.  Usually fixed by 'kubectl create rolebinding -n kube-system ROLEBINDING_NAME --role=extension-apiserver-authentication-reader --serviceaccount=YOUR_NS:YOUR_SA'
+W1201 14:56:19.721484       1 authentication.go:397] Error looking up in-cluster authentication configuration: configmaps "extension-apiserver-authentication" is forbidden: User "system:kube-scheduler" cannot get resource "configmaps" in API group "" in the namespace "kube-system"
+W1201 14:56:19.721499       1 authentication.go:398] Continuing without authentication configuration. This may treat all requests as anonymous.
+W1201 14:56:19.721506       1 authentication.go:399] To require authentication configuration lookup to succeed, set --authentication-tolerate-lookup-failure=false
+I1201 14:56:19.738435       1 server.go:175] "Starting Kubernetes Scheduler" version="v1.34.0"
+I1201 14:56:19.738462       1 server.go:177] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+I1201 14:56:19.739698       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1201 14:56:19.739726       1 shared_informer.go:349] "Waiting for caches to sync" controller="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1201 14:56:19.739742       1 secure_serving.go:211] Serving securely on 127.0.0.1:10259
+I1201 14:56:19.739772       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+E1201 14:56:19.740809       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ConfigMap: configmaps \"extension-apiserver-authentication\" is forbidden: User \"system:kube-scheduler\" cannot list resource \"configmaps\" in API group \"\" in the namespace \"kube-system\"" logger="UnhandledError" reflector="runtime/asm_amd64.s:1700" type="*v1.ConfigMap"
+E1201 14:56:19.740937       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ResourceSlice: resourceslices.resource.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"resourceslices\" in API group \"resource.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ResourceSlice"
+E1201 14:56:19.742393       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSINode: csinodes.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csinodes\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSINode"
+E1201 14:56:19.742445       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Node: nodes is forbidden: User \"system:kube-scheduler\" cannot list resource \"nodes\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.Node"
+E1201 14:56:19.742452       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ResourceClaim: resourceclaims.resource.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"resourceclaims\" in API group \"resource.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ResourceClaim"
+E1201 14:56:19.742462       1 reflector.go:205] "Failed to watch" err="failed to list *v1.DeviceClass: deviceclasses.resource.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"deviceclasses\" in API group \"resource.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.DeviceClass"
+E1201 14:56:19.742488       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Service: services is forbidden: User \"system:kube-scheduler\" cannot list resource \"services\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.Service"
+E1201 14:56:19.742750       1 reflector.go:205] "Failed to watch" err="failed to list *v1.VolumeAttachment: volumeattachments.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"volumeattachments\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.VolumeAttachment"
+E1201 14:56:19.742690       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Namespace: namespaces is forbidden: User \"system:kube-scheduler\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.Namespace"
+E1201 14:56:19.742920       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ReplicaSet: replicasets.apps is forbidden: User \"system:kube-scheduler\" cannot list resource \"replicasets\" in API group \"apps\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ReplicaSet"
+E1201 14:56:19.742948       1 reflector.go:205] "Failed to watch" err="failed to list *v1.StatefulSet: statefulsets.apps is forbidden: User \"system:kube-scheduler\" cannot list resource \"statefulsets\" in API group \"apps\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.StatefulSet"
+E1201 14:56:19.742977       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSIStorageCapacity: csistoragecapacities.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csistoragecapacities\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSIStorageCapacity"
+E1201 14:56:19.743026       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PersistentVolumeClaim: persistentvolumeclaims is forbidden: User \"system:kube-scheduler\" cannot list resource \"persistentvolumeclaims\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PersistentVolumeClaim"
+E1201 14:56:19.743098       1 reflector.go:205] "Failed to watch" err="failed to list *v1.StorageClass: storageclasses.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"storageclasses\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.StorageClass"
+E1201 14:56:19.743129       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSIDriver: csidrivers.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csidrivers\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSIDriver"
+E1201 14:56:19.743219       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PersistentVolume: persistentvolumes is forbidden: User \"system:kube-scheduler\" cannot list resource \"persistentvolumes\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PersistentVolume"
+E1201 14:56:19.743228       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Pod: pods is forbidden: User \"system:kube-scheduler\" cannot list resource \"pods\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.Pod"
+E1201 14:56:19.743408       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ReplicationController: replicationcontrollers is forbidden: User \"system:kube-scheduler\" cannot list resource \"replicationcontrollers\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ReplicationController"
+E1201 14:56:19.743647       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PodDisruptionBudget: poddisruptionbudgets.policy is forbidden: User \"system:kube-scheduler\" cannot list resource \"poddisruptionbudgets\" in API group \"policy\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PodDisruptionBudget"
+E1201 14:56:20.554890       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PersistentVolumeClaim: persistentvolumeclaims is forbidden: User \"system:kube-scheduler\" cannot list resource \"persistentvolumeclaims\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PersistentVolumeClaim"
+E1201 14:56:20.616004       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSIDriver: csidrivers.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csidrivers\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSIDriver"
+E1201 14:56:20.645183       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PersistentVolume: persistentvolumes is forbidden: User \"system:kube-scheduler\" cannot list resource \"persistentvolumes\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PersistentVolume"
+E1201 14:56:20.652956       1 reflector.go:205] "Failed to watch" err="failed to list *v1.Namespace: namespaces is forbidden: User \"system:kube-scheduler\" cannot list resource \"namespaces\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.Namespace"
+E1201 14:56:20.665576       1 reflector.go:205] "Failed to watch" err="failed to list *v1.PodDisruptionBudget: poddisruptionbudgets.policy is forbidden: User \"system:kube-scheduler\" cannot list resource \"poddisruptionbudgets\" in API group \"policy\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.PodDisruptionBudget"
+E1201 14:56:20.767286       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ReplicationController: replicationcontrollers is forbidden: User \"system:kube-scheduler\" cannot list resource \"replicationcontrollers\" in API group \"\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ReplicationController"
+E1201 14:56:20.790362       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ResourceSlice: resourceslices.resource.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"resourceslices\" in API group \"resource.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.ResourceSlice"
+E1201 14:56:20.866885       1 reflector.go:205] "Failed to watch" err="failed to list *v1.StorageClass: storageclasses.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"storageclasses\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.StorageClass"
+E1201 14:56:20.945548       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSINode: csinodes.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csinodes\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSINode"
+E1201 14:56:20.946594       1 reflector.go:205] "Failed to watch" err="failed to list *v1.CSIStorageCapacity: csistoragecapacities.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"csistoragecapacities\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.CSIStorageCapacity"
+E1201 14:56:20.960556       1 reflector.go:205] "Failed to watch" err="failed to list *v1.VolumeAttachment: volumeattachments.storage.k8s.io is forbidden: User \"system:kube-scheduler\" cannot list resource \"volumeattachments\" in API group \"storage.k8s.io\" at the cluster scope" logger="UnhandledError" reflector="k8s.io/client-go/informers/factory.go:160" type="*v1.VolumeAttachment"
+E1201 14:56:20.977914       1 reflector.go:205] "Failed to watch" err="failed to list *v1.ConfigMap: configmaps \"extension-apiserver-authentication\" is forbidden: User \"system:kube-scheduler\" cannot list resource \"configmaps\" in API group \"\" in the namespace \"kube-system\"" logger="UnhandledError" reflector="runtime/asm_amd64.s:1700" type="*v1.ConfigMap"
+I1201 14:56:23.239951       1 shared_informer.go:356] "Caches are synced" controller="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1201 14:56:24.141495       1 leaderelection.go:257] attempting to acquire leader lease kube-system/kube-scheduler...
+I1201 14:56:24.147704       1 leaderelection.go:271] successfully acquired lease kube-system/kube-scheduler
+
+
+========== CONTROL-PLANE CONTAINER LOGS ==========
+INFO: ensuring we can execute mount/umount even with userns-remap
+INFO: remounting /sys read-only
+INFO: making mounts shared
+INFO: detected cgroup v2
+INFO: clearing and regenerating /etc/machine-id
+Initializing machine ID from random generator.
+
+INFO: setting iptables to detected mode: nft
+INFO: detected IPv4 address: 172.18.0.4
+INFO: detected IPv6 address: fc00:f853:ccd:e793::4
+INFO: starting init
+systemd 252.38-1~deb12u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+
+Detected virtualization wsl.
+
+Detected architecture x86-64.
+
+
+Welcome to [1mDebian GNU/Linux 12 (bookworm)[0m!
+
+
+Queued start job for default target graphical.target.
+
+[[0;32m  OK  [0m] Created slice [0;1;39mkubelet.slicΓÇª used to run Kubernetes / Kubelet.
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprΓÇªlice[0m - Slice /system/modprobe.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwoΓÇªquests to Console Directory Watch.
+
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-ΓÇªrmats File System Automount Point.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.ΓÇªget[0m - Local Encrypted Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mintegrityseΓÇªLocal Integrity Protected Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetupΓÇª - Local Verity Protected Volumes.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªsocket[0m - Journal Audit Socket.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªt[0m - Journal Socket (/dev/log).
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+
+         Mounting [0;1;39msys-kernel-debug.ΓÇª[0m - Kernel Debug File System...
+
+         Mounting [0;1;39msys-kernel-tracinΓÇª[0m - Kernel Trace File System...
+
+         Starting [0;1;39mkmod-static-nodesΓÇªate List of Static Device Nodes...
+
+         Starting [0;1;39mmodprobe@configfsΓÇªm - Load Kernel Module configfs...
+
+         Starting [0;1;39mmodprobe@dm_mod.sΓÇª[0m - Load Kernel Module dm_mod...
+
+         Starting [0;1;39mmodprobe@fuse.serΓÇªe[0m - Load Kernel Module fuse...
+
+         Starting [0;1;39mmodprobe@loop.serΓÇªe[0m - Load Kernel Module loop...
+
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+
+         Starting [0;1;39msystemd-modules-lΓÇªrvice[0m - Load Kernel Modules...
+
+         Starting [0;1;39msystemd-remount-fΓÇªnt Root and Kernel File Systems...
+
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mΓÇªnt[0m - Kernel Debug File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracingΓÇªnt[0m - Kernel Trace File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodesΓÇªreate List of Static Device Nodes.
+
+modprobe@configfs.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfsΓÇª[0m - Load Kernel Module configfs.
+
+modprobe@dm_mod.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.sΓÇªe[0m - Load Kernel Module dm_mod.
+
+modprobe@fuse.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+
+modprobe@loop.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-lΓÇªservice[0m - Load Kernel Modules.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fΓÇªount Root and Kernel File Systems.
+
+         Mounting [0;1;39msys-fs-fuse-conneΓÇª[0m - FUSE Control File System...
+
+         Mounting [0;1;39msys-kernel-configΓÇªernel Configuration File System...
+
+         Starting [0;1;39msystemd-sysctl.seΓÇªce[0m - Apply Kernel Variables...
+
+         Starting [0;1;39msystemd-sysusers.ΓÇªrvice[0m - Create System Users...
+
+         Starting [0;1;39msystemd-update-utΓÇªrd System Boot/Shutdown in UTMP...
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connecΓÇªnt[0m - FUSE Control File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.ΓÇª Kernel Configuration File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+
+         Starting [0;1;39msystemd-journal-fΓÇªh Journal to Persistent Storage...
+
+         Starting [0;1;39msystemd-tmpfiles-ΓÇªate Static Device Nodes in /dev...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇªcord System Boot/Shutdown in UTMP.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-fΓÇªush Journal to Persistent Storage.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-ΓÇªreate Static Device Nodes in /dev.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-prΓÇªreparation for Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-cΓÇª Cleanup of Temporary Directories.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+
+         Starting [0;1;39mundo-mount-hacks.ΓÇªice[0m - Undo KIND mount hacks...
+
+[[0;32m  OK  [0m] Finished [0;1;39mundo-mount-hacks.ΓÇªrvice[0m - Undo KIND mount hacks.
+
+         Starting [0;1;39mcontainerd.servicΓÇª - containerd container runtime...
+
+[[0;32m  OK  [0m] Started [0;1;39mcontainerd.serviceΓÇª0m - containerd container runtime.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+
+         Starting [0;1;39msystemd-update-utΓÇª Record Runlevel Change in UTMP...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇª - Record Runlevel Change in UTMP.
+
+
+
+========== WORKER 1 CONTAINER LOGS ==========
+INFO: ensuring we can execute mount/umount even with userns-remap
+INFO: remounting /sys read-only
+INFO: making mounts shared
+INFO: detected cgroup v2
+INFO: clearing and regenerating /etc/machine-id
+Initializing machine ID from random generator.
+
+INFO: setting iptables to detected mode: nft
+INFO: detected IPv4 address: 172.18.0.2
+INFO: detected IPv6 address: fc00:f853:ccd:e793::2
+INFO: starting init
+systemd 252.38-1~deb12u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+
+Detected virtualization wsl.
+
+Detected architecture x86-64.
+
+
+Welcome to [1mDebian GNU/Linux 12 (bookworm)[0m!
+
+
+Queued start job for default target graphical.target.
+
+[[0;32m  OK  [0m] Created slice [0;1;39mkubelet.slicΓÇª used to run Kubernetes / Kubelet.
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprΓÇªlice[0m - Slice /system/modprobe.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwoΓÇªquests to Console Directory Watch.
+
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-ΓÇªrmats File System Automount Point.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.ΓÇªget[0m - Local Encrypted Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mintegrityseΓÇªLocal Integrity Protected Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetupΓÇª - Local Verity Protected Volumes.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªsocket[0m - Journal Audit Socket.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªt[0m - Journal Socket (/dev/log).
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+
+         Mounting [0;1;39msys-kernel-debug.ΓÇª[0m - Kernel Debug File System...
+
+         Mounting [0;1;39msys-kernel-tracinΓÇª[0m - Kernel Trace File System...
+
+         Starting [0;1;39mkmod-static-nodesΓÇªate List of Static Device Nodes...
+
+         Starting [0;1;39mmodprobe@configfsΓÇªm - Load Kernel Module configfs...
+
+         Starting [0;1;39mmodprobe@dm_mod.sΓÇª[0m - Load Kernel Module dm_mod...
+
+         Starting [0;1;39mmodprobe@fuse.serΓÇªe[0m - Load Kernel Module fuse...
+
+         Starting [0;1;39mmodprobe@loop.serΓÇªe[0m - Load Kernel Module loop...
+
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+
+         Starting [0;1;39msystemd-modules-lΓÇªrvice[0m - Load Kernel Modules...
+
+         Starting [0;1;39msystemd-remount-fΓÇªnt Root and Kernel File Systems...
+
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mΓÇªnt[0m - Kernel Debug File System.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracingΓÇªnt[0m - Kernel Trace File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodesΓÇªreate List of Static Device Nodes.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfsΓÇª[0m - Load Kernel Module configfs.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.sΓÇªe[0m - Load Kernel Module dm_mod.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-lΓÇªservice[0m - Load Kernel Modules.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fΓÇªount Root and Kernel File Systems.
+
+         Mounting [0;1;39msys-fs-fuse-conneΓÇª[0m - FUSE Control File System...
+
+         Mounting [0;1;39msys-kernel-configΓÇªernel Configuration File System...
+
+         Starting [0;1;39msystemd-journal-fΓÇªh Journal to Persistent Storage...
+
+         Starting [0;1;39msystemd-sysctl.seΓÇªce[0m - Apply Kernel Variables...
+
+         Starting [0;1;39msystemd-sysusers.ΓÇªrvice[0m - Create System Users...
+
+         Starting [0;1;39msystemd-update-utΓÇªrd System Boot/Shutdown in UTMP...
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connecΓÇªnt[0m - FUSE Control File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.ΓÇª Kernel Configuration File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-fΓÇªush Journal to Persistent Storage.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+
+         Starting [0;1;39msystemd-tmpfiles-ΓÇªate Static Device Nodes in /dev...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇªcord System Boot/Shutdown in UTMP.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-ΓÇªreate Static Device Nodes in /dev.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-prΓÇªreparation for Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-cΓÇª Cleanup of Temporary Directories.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+
+         Starting [0;1;39mundo-mount-hacks.ΓÇªice[0m - Undo KIND mount hacks...
+
+[[0;32m  OK  [0m] Finished [0;1;39mundo-mount-hacks.ΓÇªrvice[0m - Undo KIND mount hacks.
+
+         Starting [0;1;39mcontainerd.servicΓÇª - containerd container runtime...
+
+[[0;32m  OK  [0m] Started [0;1;39mcontainerd.serviceΓÇª0m - containerd container runtime.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+
+         Starting [0;1;39msystemd-update-utΓÇª Record Runlevel Change in UTMP...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇª - Record Runlevel Change in UTMP.
+
+
+
+========== WORKER 2 CONTAINER LOGS ==========
+INFO: ensuring we can execute mount/umount even with userns-remap
+INFO: remounting /sys read-only
+INFO: making mounts shared
+INFO: detected cgroup v2
+INFO: clearing and regenerating /etc/machine-id
+Initializing machine ID from random generator.
+
+INFO: setting iptables to detected mode: nft
+INFO: detected IPv4 address: 172.18.0.3
+INFO: detected IPv6 address: fc00:f853:ccd:e793::3
+INFO: starting init
+systemd 252.38-1~deb12u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+
+Detected virtualization wsl.
+
+Detected architecture x86-64.
+
+
+Welcome to [1mDebian GNU/Linux 12 (bookworm)[0m!
+
+
+Queued start job for default target graphical.target.
+
+[[0;32m  OK  [0m] Created slice [0;1;39mkubelet.slicΓÇª used to run Kubernetes / Kubelet.
+
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprΓÇªlice[0m - Slice /system/modprobe.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-passwoΓÇªquests to Console Directory Watch.
+
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-ΓÇªrmats File System Automount Point.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.ΓÇªget[0m - Local Encrypted Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mintegrityseΓÇªLocal Integrity Protected Volumes.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetupΓÇª - Local Verity Protected Volumes.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªsocket[0m - Journal Audit Socket.
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journΓÇªt[0m - Journal Socket (/dev/log).
+
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+
+         Mounting [0;1;39msys-kernel-debug.ΓÇª[0m - Kernel Debug File System...
+
+         Mounting [0;1;39msys-kernel-tracinΓÇª[0m - Kernel Trace File System...
+
+         Starting [0;1;39mkmod-static-nodesΓÇªate List of Static Device Nodes...
+
+         Starting [0;1;39mmodprobe@configfsΓÇªm - Load Kernel Module configfs...
+
+         Starting [0;1;39mmodprobe@dm_mod.sΓÇª[0m - Load Kernel Module dm_mod...
+
+         Starting [0;1;39mmodprobe@fuse.serΓÇªe[0m - Load Kernel Module fuse...
+
+         Starting [0;1;39mmodprobe@loop.serΓÇªe[0m - Load Kernel Module loop...
+
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+
+         Starting [0;1;39msystemd-modules-lΓÇªrvice[0m - Load Kernel Modules...
+
+         Starting [0;1;39msystemd-remount-fΓÇªnt Root and Kernel File Systems...
+
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mΓÇªnt[0m - Kernel Debug File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracingΓÇªnt[0m - Kernel Trace File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodesΓÇªreate List of Static Device Nodes.
+
+modprobe@configfs.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfsΓÇª[0m - Load Kernel Module configfs.
+
+modprobe@dm_mod.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.sΓÇªe[0m - Load Kernel Module dm_mod.
+
+modprobe@fuse.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+
+modprobe@loop.service: Deactivated successfully.
+
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-lΓÇªservice[0m - Load Kernel Modules.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fΓÇªount Root and Kernel File Systems.
+
+         Mounting [0;1;39msys-fs-fuse-conneΓÇª[0m - FUSE Control File System...
+
+         Mounting [0;1;39msys-kernel-configΓÇªernel Configuration File System...
+
+         Starting [0;1;39msystemd-sysctl.seΓÇªce[0m - Apply Kernel Variables...
+
+         Starting [0;1;39msystemd-sysusers.ΓÇªrvice[0m - Create System Users...
+
+         Starting [0;1;39msystemd-update-utΓÇªrd System Boot/Shutdown in UTMP...
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connecΓÇªnt[0m - FUSE Control File System.
+
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.ΓÇª Kernel Configuration File System.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+
+         Starting [0;1;39msystemd-journal-fΓÇªh Journal to Persistent Storage...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+
+         Starting [0;1;39msystemd-tmpfiles-ΓÇªate Static Device Nodes in /dev...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇªcord System Boot/Shutdown in UTMP.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-fΓÇªush Journal to Persistent Storage.
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-ΓÇªreate Static Device Nodes in /dev.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-prΓÇªreparation for Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-cΓÇª Cleanup of Temporary Directories.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+
+         Starting [0;1;39mundo-mount-hacks.ΓÇªice[0m - Undo KIND mount hacks...
+
+[[0;32m  OK  [0m] Finished [0;1;39mundo-mount-hacks.ΓÇªrvice[0m - Undo KIND mount hacks.
+
+         Starting [0;1;39mcontainerd.servicΓÇª - containerd container runtime...
+
+[[0;32m  OK  [0m] Started [0;1;39mcontainerd.serviceΓÇª0m - containerd container runtime.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+
+[[0;32m  OK  [0m] Reached target [0;1;39mgraphical.target[0m - Graphical Interface.
+
+         Starting [0;1;39msystemd-update-utΓÇª Record Runlevel Change in UTMP...
+
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utΓÇª - Record Runlevel Change in UTMP.
+
+
+
+========== DOCKER CONTAINER STATUS ==========
+NAMES                        STATUS         IMAGE
+chrono-part3-control-plane   Up 8 minutes   kindest/node:v1.34.0
+chrono-part3-worker          Up 8 minutes   kindest/node:v1.34.0
+chrono-part3-worker2         Up 8 minutes   kindest/node:v1.34.0
+
+
+========== DOCKER RESOURCE USAGE ==========
+docker : unknown flag: --filter
+At C:\ENSUC\chrono-extender\valTest.ps1:79 char:5
++     docker stats --no-stream --filter "name=chrono-part3"
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (unknown flag: --filter:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Usage:  docker stats [OPTIONS] [CONTAINER...]
+
+Run 'docker stats --help' for more information
+

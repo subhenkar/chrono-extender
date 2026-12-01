@@ -1,0 +1,83 @@
+replicaCount: 1
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: chrono/placement-webhook
+  tag: "1.0.0"
+  digest: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8888
+  targetPort: 8888
+
+containerPort: 8888
+
+extender:
+  host: "0.0.0.0"
+  gpuResourceName: "nvidia.com/gpu"
+  scoringPolicy: "capacity-binpack"
+  maxRequestBytes: 1048576
+  logLevel: "INFO"
+
+scheduler:
+  schedulerName: "gpu-scheduler"
+  httpTimeout: "5s"
+  weight: 5
+  ignorable: false
+  nodeCacheCapable: false
+  configMap:
+    create: true
+    name: ""
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  liveness:
+    enabled: true
+    path: /healthz
+    initialDelaySeconds: 5
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  readiness:
+    enabled: true
+    path: /readyz
+    initialDelaySeconds: 3
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+terminationGracePeriodSeconds: 15
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: ""
+  maxUnavailable: 1
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

@@ -1,0 +1,7 @@
+# Reference template for synthetic GPU node status patch (applied via kubectl --subresource=status in prepare-synthetic-gpu-capacity.ps1).
+# Do NOT apply this file directly with kubectl apply; use prepare-synthetic-gpu-capacity.ps1.
+status:
+  capacity:
+    nvidia.com/gpu: "1"
+  allocatable:
+    nvidia.com/gpu: "1"

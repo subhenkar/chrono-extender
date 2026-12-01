@@ -1,0 +1,28 @@
+{{- if .Values.scheduler.configMap.create -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "placement-webhook.schedulerConfigMapName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "placement-webhook.labels" . | nindent 4 }}
+  annotations:
+    chrono.ensuc.io/activation-note: "Creating this ConfigMap does not activate kube-scheduler; mount and pass --config to kube-scheduler."
+data:
+  kube-scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    profiles:
+      - schedulerName: {{ .Values.scheduler.schedulerName | quote }}
+    extenders:
+      - urlPrefix: {{ include "placement-webhook.serviceUrl" . | quote }}
+        filterVerb: filter
+        prioritizeVerb: prioritize
+        weight: {{ .Values.scheduler.weight }}
+        httpTimeout: {{ .Values.scheduler.httpTimeout }}
+        nodeCacheCapable: {{ .Values.scheduler.nodeCacheCapable }}
+        ignorable: {{ .Values.scheduler.ignorable }}
+        managedResources:
+          - name: {{ .Values.extender.gpuResourceName | quote }}
+            ignoredByScheduler: false
+{{- end -}}

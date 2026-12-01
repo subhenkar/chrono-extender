@@ -1,0 +1,3 @@
+﻿C:\ENSUC\chrono-extender\validation\svpq\production-release-gates-20261201-235210\rollback-rehearsal-candidate-inventory.txt
+C:\ENSUC\chrono-extender\validation\svpq\production-release-gates-20261201-235349\rollback-rehearsal-candidate-inventory.txt
+C:\ENSUC\chrono-extender\validation\svpq\production-release-gates-20261201-235558\rollback-rehearsal-candidate-inventory.txt

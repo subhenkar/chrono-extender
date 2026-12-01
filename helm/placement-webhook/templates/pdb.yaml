@@ -1,0 +1,31 @@
+{{- if .Values.podDisruptionBudget.enabled -}}
+{{- $hasMin := and (ne (.Values.podDisruptionBudget.minAvailable | toString) "") (ne (.Values.podDisruptionBudget.minAvailable | toString) "<nil>") -}}
+{{- $hasMax := and (ne (.Values.podDisruptionBudget.maxUnavailable | toString) "") (ne (.Values.podDisruptionBudget.maxUnavailable | toString) "<nil>") -}}
+{{- if and $hasMin $hasMax -}}
+{{- fail "podDisruptionBudget.minAvailable and podDisruptionBudget.maxUnavailable are mutually exclusive; set only one." -}}
+{{- end -}}
+{{- if and (not $hasMin) (not $hasMax) -}}
+{{- fail "When podDisruptionBudget.enabled is true, either minAvailable or maxUnavailable must be set." -}}
+{{- end -}}
+{{- if and $hasMin (kindIs "int64" .Values.podDisruptionBudget.minAvailable | or (kindIs "float64" .Values.podDisruptionBudget.minAvailable)) -}}
+{{- if ge (int .Values.podDisruptionBudget.minAvailable) (int .Values.replicaCount) -}}
+{{- fail (printf "podDisruptionBudget.minAvailable (%d) must be less than replicaCount (%d) to avoid blocking voluntary evictions." (int .Values.podDisruptionBudget.minAvailable) (int .Values.replicaCount)) -}}
+{{- end -}}
+{{- end -}}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "placement-webhook.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "placement-webhook.labels" . | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "placement-webhook.selectorLabels" . | nindent 6 }}
+  {{- if $hasMin }}
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  {{- else }}
+  maxUnavailable: {{ .Values.podDisruptionBudget.maxUnavailable }}
+  {{- end }}
+{{- end -}}

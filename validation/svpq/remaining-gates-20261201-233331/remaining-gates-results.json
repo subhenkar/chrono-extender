@@ -1,0 +1,176 @@
+﻿{
+    "generated":  "2026-12-01T23:33:36.4700144+05:30",
+    "repoRoot":  "C:\\ENSUC\\chrono-extender",
+    "context":  "kind-chrono-part3",
+    "outputDirectory":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\remaining-gates-20261201-233331",
+    "resultCounts":  {
+                         "PASS":  7,
+                         "FAIL":  2,
+                         "EXTERNAL":  10
+                     },
+    "liveSecurity":  {
+                         "context":  "kind-chrono-part3",
+                         "deploymentFound":  true,
+                         "image":  "chrono/placement-webhook:1.0.0-contractfix1",
+                         "replicas":  1,
+                         "readyReplicas":  1,
+                         "containerSecurityContext":  {
+                                                          "allowPrivilegeEscalation":  false,
+                                                          "capabilities":  {
+                                                                               "drop":  [
+                                                                                            "ALL"
+                                                                                        ]
+                                                                           },
+                                                          "readOnlyRootFilesystem":  true,
+                                                          "runAsGroup":  10001,
+                                                          "runAsNonRoot":  true,
+                                                          "runAsUser":  10001
+                                                      },
+                         "podSecurityContext":  {
+                                                    "seccompProfile":  {
+                                                                           "type":  "RuntimeDefault"
+                                                                       }
+                                                },
+                         "resources":  {
+                                           "limits":  {
+                                                          "cpu":  "500m",
+                                                          "memory":  "256Mi"
+                                                      },
+                                           "requests":  {
+                                                            "cpu":  "100m",
+                                                            "memory":  "64Mi"
+                                                        }
+                                       },
+                         "serviceAccountTokenAutomount":  false,
+                         "networkPolicies":  0,
+                         "serviceType":  "ClusterIP",
+                         "servicePorts":  [
+                                              {
+                                                  "name":  "http",
+                                                  "port":  8888,
+                                                  "protocol":  "TCP",
+                                                  "targetPort":  "http"
+                                              }
+                                          ],
+                         "schedulerExtenderUrl":  null
+                     },
+    "rollbackBundles":  [
+
+                        ],
+    "results":  [
+                    {
+                        "gate":  "Runbook/document inventory",
+                        "status":  "PASS",
+                        "detail":  "All 16 expected documents are present.",
+                        "evidence":  "runbooks\\PRE-INSTALLATION-CHECKLIST.md; runbooks\\DEPLOYMENT.md; runbooks\\POST-DEPLOYMENT-VALIDATION.md; runbooks\\HEALTH-AND-DIAGNOSTICS.md; runbooks\\SCHEDULING-INVESTIGATION.md; runbooks\\INCIDENT-RESPONSE.md; runbooks\\RECOVERY-AND-RECONCILIATION.md; runbooks\\UPGRADE.md; runbooks\\ROLLBACK.md; release\\RELEASE-AND-ROLLBACK.md; release\\V1.1-RELEASE-CHECKLIST.md; release\\V1.1-ROLLBACK-PLAN.md; release\\artifacts\\README.md; docs\\SECURITY-OPERATIONS.md; incident\\POSTMORTEM.md; incident\\evidence-inventory.md"
+                    },
+                    {
+                        "gate":  "Rollback procedure content",
+                        "status":  "PASS",
+                        "detail":  "Rollback documentation contains Helm rollback, scheduler configuration handling, and SHA-256 integrity references.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Previous-approved rollback bundle and SHA-256",
+                        "status":  "FAIL",
+                        "detail":  "No previous-approved onsite rollback bundle found under release\\artifacts\\rollback. This is a production release blocker.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Customer change approval / onsite rollback rehearsal",
+                        "status":  "EXTERNAL",
+                        "detail":  "Candidate evidence files found; contents still require customer/site verification: release\\CUSTOMER-CHANGE-BOARD-PACK.md",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Security operations documentation",
+                        "status":  "FAIL",
+                        "detail":  "Missing security documentation terms/file: read-only, service account",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Live container hardening posture",
+                        "status":  "PASS",
+                        "detail":  "Live Deployment confirms non-root UID 10001, no privilege escalation, read-only root FS, dropped ALL capabilities, RuntimeDefault seccomp, no service-account token automount, resource requests/limits, and a ready replica.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Chrono service exposure",
+                        "status":  "PASS",
+                        "detail":  "Chrono Service is ClusterIP.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "NetworkPolicy enforcement",
+                        "status":  "EXTERNAL",
+                        "detail":  "No NetworkPolicy objects found in chrono-system; network segmentation is not enforced by this namespace policy layer.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Scheduler-to-Chrono transport encryption",
+                        "status":  "EXTERNAL",
+                        "detail":  "Could not establish scheduler extender URL from expected local config file.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Image signing evidence artifact",
+                        "status":  "EXTERNAL",
+                        "detail":  "No image-signature artifact found in the repository.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "SBOM evidence artifact",
+                        "status":  "EXTERNAL",
+                        "detail":  "No SBOM artifact found in the repository.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "CVE/vulnerability scan evidence artifact",
+                        "status":  "EXTERNAL",
+                        "detail":  "No CVE/vulnerability scan artifact found in the repository.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Tested Kubernetes compatibility record",
+                        "status":  "PASS",
+                        "detail":  "Record contains expected kind server/client versions: C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\compatibility-record.txt",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Multi-version Kubernetes compatibility matrix",
+                        "status":  "EXTERNAL",
+                        "detail":  "Only the single tested kind/Kubernetes version is evidenced by the current report. Additional supported-version matrix runs are not present and must not be claimed.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Performance baseline artifact",
+                        "status":  "PASS",
+                        "detail":  "Machine-readable serial baseline exists: C:\\ENSUC\\chrono-extender\\validation\\svpq\\performance-security\\performance-results-20261201-232718.json",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Production performance SLO qualification",
+                        "status":  "EXTERNAL",
+                        "detail":  "The captured serial synthetic-node baseline is not a production-scale load test. Owner-approved latency/throughput SLOs and representative load testing are not evidenced.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Qualification boundary disclosure",
+                        "status":  "PASS",
+                        "detail":  "Consolidated report explicitly discloses synthetic GPU, non-production-scale performance, and limited egress proof.",
+                        "evidence":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\CHRONO-SVPQ-REPORT.md"
+                    },
+                    {
+                        "gate":  "Air-gap scope beyond tested kind control-plane",
+                        "status":  "EXTERNAL",
+                        "detail":  "The earlier outbound-blocked test proves only the tested kind control-plane egress path. Docker Desktop/WSL2/Hyper-V and host-wide isolation require customer environment validation.",
+                        "evidence":  ""
+                    },
+                    {
+                        "gate":  "Physical GPU / CUDA / device-plugin qualification",
+                        "status":  "EXTERNAL",
+                        "detail":  "Current proof uses synthetic nvidia.com/gpu allocatable values; physical GPU, CUDA, device-plugin interoperability, and GPU workload execution are not proven.",
+                        "evidence":  ""
+                    }
+                ]
+}

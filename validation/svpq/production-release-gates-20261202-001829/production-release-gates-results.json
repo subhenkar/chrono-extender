@@ -1,0 +1,67 @@
+﻿{
+    "generated":  "2026-12-02T00:18:30.6017062+05:30",
+    "repository":  "C:\\ENSUC\\chrono-extender",
+    "context":  "kind-chrono-part3",
+    "image":  "chrono/placement-webhook:1.0.0-contractfix1",
+    "counts":  {
+                   "PASS":  2,
+                   "FAIL":  1,
+                   "EXTERNAL":  6
+               },
+    "results":  [
+                    {
+                        "gate":  "Kubernetes context safety",
+                        "status":  "PASS",
+                        "detail":  "Current context is kind-chrono-part3."
+                    },
+                    {
+                        "gate":  "Scheduler-to-Chrono transport",
+                        "status":  "PASS",
+                        "detail":  "Live scheduler config uses HTTPS: https://10.96.201.242:8888"
+                    },
+                    {
+                        "gate":  "Scheduler TLS material",
+                        "status":  "EXTERNAL",
+                        "detail":  "HTTPS is configured but no certFile/keyFile/caFile entries were parsed; verify trust and peer authentication."
+                    },
+                    {
+                        "gate":  "NetworkPolicy objects",
+                        "status":  "FAIL",
+                        "detail":  "No NetworkPolicy objects found in namespace chrono-system."
+                    },
+                    {
+                        "gate":  "Container image signature",
+                        "status":  "EXTERNAL",
+                        "detail":  "No signature evidence found and cosign is not installed."
+                    },
+                    {
+                        "gate":  "SBOM evidence",
+                        "status":  "EXTERNAL",
+                        "detail":  "No SBOM artifact found and syft is not installed; generation was not possible."
+                    },
+                    {
+                        "gate":  "Image vulnerability scan",
+                        "status":  "EXTERNAL",
+                        "detail":  "No scan artifact found and neither trivy nor grype is installed."
+                    },
+                    {
+                        "gate":  "Customer change approval",
+                        "status":  "EXTERNAL",
+                        "detail":  "Approval-like wording and metadata found in candidate files. A human must authenticate the approver, signature, approval record and applicability to this release."
+                    },
+                    {
+                        "gate":  "Onsite rollback rehearsal",
+                        "status":  "EXTERNAL",
+                        "detail":  "3 candidate rehearsal file(s) found. Verify date, site, release/image digest, operator, outcome, recovery time, data integrity and customer witness/sign-off."
+                    }
+                ],
+    "evidence":  [
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\live-kube-scheduler-manifest.yaml",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\scheduler-config-observed.yaml",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\scheduler-discovery.txt",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\networkpolicies-chrono-system.yaml",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\supply-chain-artifact-inventory.txt",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\customer-approval-candidate-review.txt",
+                     "C:\\ENSUC\\chrono-extender\\validation\\svpq\\production-release-gates-20261202-001829\\rollback-rehearsal-candidate-inventory.txt"
+                 ]
+}

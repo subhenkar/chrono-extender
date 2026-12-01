@@ -1,0 +1,82 @@
+{
+    "bundle_format_version":  "1.0",
+    "chrono_version":  "1.0.0",
+    "created_utc":  "2026-12-01T14:25:59Z",
+    "image":  {
+                  "repository":  "chrono/placement-webhook",
+                  "tag":  "1.0.0",
+                  "image_id":  "sha256:6170b6f52b2f122d77cab9e215cee3841295762bbecf814b1478a04d429a4189"
+              },
+    "chart":  {
+                  "name":  "placement-webhook",
+                  "version":  "1.0.0",
+                  "archive":  "charts/placement-webhook-1.0.0.tgz"
+              },
+    "files":  [
+                  {
+                      "path":  "charts/placement-webhook-1.0.0.tgz",
+                      "size_bytes":  5075,
+                      "sha256":  "537e6cdfdf1d1b7dd82c8291b1bef4a411849608a3fc918220d9de6a5c9aac1c"
+                  },
+                  {
+                      "path":  "config/kind-config.yaml",
+                      "size_bytes":  770,
+                      "sha256":  "30de7b0311305d4e3fd8bbd24c18755b3f9913e342e945504fd91c88a5f01ca0"
+                  },
+                  {
+                      "path":  "config/kube-scheduler-config.yaml",
+                      "size_bytes":  500,
+                      "sha256":  "84ce03e2b022a5d2cac4e7237b611470b0bdb158f8c03699e85a29cf624fd8e9"
+                  },
+                  {
+                      "path":  "images/chrono-image.tar",
+                      "size_bytes":  43291136,
+                      "sha256":  "8103d81813a7581aabd70c77b7047824c47c70ca74adbea13ad0fb93076d90d5"
+                  },
+                  {
+                      "path":  "images/registry-image.tar",
+                      "size_bytes":  10341376,
+                      "sha256":  "da14336447f73f9207e6815244fb3d0114c3118cd10f5b60e08215fce5eae5c5"
+                  },
+                  {
+                      "path":  "README.md",
+                      "size_bytes":  1633,
+                      "sha256":  "bdada9157de82d548509b9b94882495066aa4a45aca0cd1439bc633b13eb5f21"
+                  },
+                  {
+                      "path":  "scripts/block-outbound-network.ps1",
+                      "size_bytes":  3787,
+                      "sha256":  "10430f343047fc4d71955029662ee607c5b361137968285f3d9037e7de51b7f8"
+                  },
+                  {
+                      "path":  "scripts/collect-validation-evidence.ps1",
+                      "size_bytes":  2400,
+                      "sha256":  "88f6571677c17cdf2c8d16806f1e62659222009b71f4cc1dadea9ef9a9729000"
+                  },
+                  {
+                      "path":  "scripts/create-kind-cluster.ps1",
+                      "size_bytes":  3565,
+                      "sha256":  "9d527574a0e731b6f981ff2e1d3078ee5547b68654096330b1d6b4a207d854d2"
+                  },
+                  {
+                      "path":  "scripts/deploy-chrono-offline.ps1",
+                      "size_bytes":  1665,
+                      "sha256":  "a1c1a4b482667bd1efb07cd3a5215f120bd51ce7a8c69864833671562168db98"
+                  },
+                  {
+                      "path":  "scripts/load-image.ps1",
+                      "size_bytes":  2842,
+                      "sha256":  "c234aa87c093b75a652ab664feb90def35c00746fb82c903d899fcd0ab835358"
+                  },
+                  {
+                      "path":  "scripts/run-scheduling-validation.ps1",
+                      "size_bytes":  2861,
+                      "sha256":  "cdaeb877745648593e09208548199aa347f80e567cd439ff0056586f19e443aa"
+                  },
+                  {
+                      "path":  "scripts/verify-bundle.ps1",
+                      "size_bytes":  2923,
+                      "sha256":  "0242642bab357161ead0916242e44359556af5534c6c56bde457cee59c043ff2"
+                  }
+              ]
+}

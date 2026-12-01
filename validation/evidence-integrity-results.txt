@@ -1,0 +1,4 @@
+Evidence Integrity Check: NOT RUN
+Reason: C:\ENSUC\chrono-extender\incident\evidence\* files reside on the owner workstation and were not present in the build sandbox.
+Resume command on owner workstation:
+  Get-ChildItem .\incident\evidence -File | Sort-Object Name | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant())  $($_.Length)  $($_.Name)" }

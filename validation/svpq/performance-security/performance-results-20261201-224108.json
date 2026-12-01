@@ -1,0 +1,147 @@
+﻿{
+    "benchmark":  "serial-http-roundtrip-from-kind-control-plane",
+    "service":  "10.96.201.242",
+    "port":  8888,
+    "results":  [
+                    {
+                        "nodes":  2,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  623,
+                        "p50_ms":  1.192,
+                        "p95_ms":  1.807,
+                        "mean_ms":  1.243,
+                        "max_ms":  1.912
+                    },
+                    {
+                        "nodes":  2,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  623,
+                        "p50_ms":  1.26,
+                        "p95_ms":  2.503,
+                        "mean_ms":  2.749,
+                        "max_ms":  40.515
+                    },
+                    {
+                        "nodes":  4,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  1030,
+                        "p50_ms":  1.198,
+                        "p95_ms":  2.905,
+                        "mean_ms":  2.741,
+                        "max_ms":  40.223
+                    },
+                    {
+                        "nodes":  4,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  1030,
+                        "p50_ms":  1.024,
+                        "p95_ms":  2.34,
+                        "mean_ms":  2.564,
+                        "max_ms":  43.451
+                    },
+                    {
+                        "nodes":  8,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  1865,
+                        "p50_ms":  1.399,
+                        "p95_ms":  2.065,
+                        "mean_ms":  2.657,
+                        "max_ms":  36.983
+                    },
+                    {
+                        "nodes":  8,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  1865,
+                        "p50_ms":  1.19,
+                        "p95_ms":  1.647,
+                        "mean_ms":  1.276,
+                        "max_ms":  2.318
+                    },
+                    {
+                        "nodes":  16,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  3514,
+                        "p50_ms":  1.349,
+                        "p95_ms":  2.884,
+                        "mean_ms":  2.95,
+                        "max_ms":  42.615
+                    },
+                    {
+                        "nodes":  16,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  3514,
+                        "p50_ms":  1.392,
+                        "p95_ms":  2.908,
+                        "mean_ms":  3.028,
+                        "max_ms":  44.422
+                    },
+                    {
+                        "nodes":  32,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  6833,
+                        "p50_ms":  1.249,
+                        "p95_ms":  2.067,
+                        "mean_ms":  2.63,
+                        "max_ms":  39.911
+                    },
+                    {
+                        "nodes":  32,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  6833,
+                        "p50_ms":  1.625,
+                        "p95_ms":  3.589,
+                        "mean_ms":  3.224,
+                        "max_ms":  44.455
+                    },
+                    {
+                        "nodes":  64,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  13450,
+                        "p50_ms":  2.399,
+                        "p95_ms":  5.167,
+                        "mean_ms":  5.163,
+                        "max_ms":  43.0
+                    },
+                    {
+                        "nodes":  64,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  13450,
+                        "p50_ms":  1.791,
+                        "p95_ms":  3.2,
+                        "mean_ms":  3.375,
+                        "max_ms":  43.33
+                    },
+                    {
+                        "nodes":  128,
+                        "endpoint":  "/filter",
+                        "samples":  30,
+                        "payload_bytes":  26705,
+                        "p50_ms":  2.213,
+                        "p95_ms":  2.865,
+                        "mean_ms":  3.611,
+                        "max_ms":  43.272
+                    },
+                    {
+                        "nodes":  128,
+                        "endpoint":  "/prioritize",
+                        "samples":  30,
+                        "payload_bytes":  26705,
+                        "p50_ms":  2.436,
+                        "p95_ms":  4.305,
+                        "mean_ms":  5.139,
+                        "max_ms":  42.12
+                    }
+                ]
+}

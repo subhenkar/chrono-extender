@@ -1,0 +1,372 @@
+﻿[
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-221851.log",
+        "bytes":  4438,
+        "sha256":  "609AF3F84BBB9057B0EE9E78C35AC50DEA4A4E204DF675302685502C722900CB"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-221955.log",
+        "bytes":  28235,
+        "sha256":  "C12E975B5740B7EAD0015AF21A9C20E58CB544D0FF277E1439ED322ACC8501A0"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-222059.log",
+        "bytes":  76169,
+        "sha256":  "13AC59FCA34CABCCF5F94C708D34F2E25A3A04C3D20E5A6A8FC5F5E5E4E271E0"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-224408.log",
+        "bytes":  178189,
+        "sha256":  "83E2F79C4625EB764CAA4ED139901615DDC356687997A763A75E80E0DDAB59B9"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-225237.log",
+        "bytes":  172853,
+        "sha256":  "EA604822C8326EAA4DC908BBB25A8B06D1B373FA50DEE0E530FABC6FDD1A496C"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-225838.log",
+        "bytes":  171374,
+        "sha256":  "C14AC7E6119ABBF7EE2DC59377F97D6682A1D350B374A980C5435DD09DB7356C"
+    },
+    {
+        "path":  "validation\\svpq\\extender-contract-fix\\extender-proof-20261201-230425.log",
+        "bytes":  172257,
+        "sha256":  "7A2DE22DF2B676F753F7E52878D467E5D4AFD4953E9CCA809D2757E96CA0A6DA"
+    },
+    {
+        "path":  "validation\\svpq\\failure-recovery\\failure-recovery-20261201-223249.log",
+        "bytes":  2842,
+        "sha256":  "4A60B24176613414EBE051B45622D9DBDE9C9768496DAADFDA18C0E80C364A77"
+    },
+    {
+        "path":  "validation\\svpq\\failure-recovery\\failure-recovery-20261201-224428.log",
+        "bytes":  3139,
+        "sha256":  "58F77106F60678283C83223D09BCEDFB9251E661127543747967FF73D9EDE3F1"
+    },
+    {
+        "path":  "validation\\svpq\\failure-recovery\\failure-recovery-20261201-225257.log",
+        "bytes":  2652,
+        "sha256":  "4CABBFA0A19B4742E1669DAC585C61CE010B21694B1E5ADF5CA254C58A9ED4E1"
+    },
+    {
+        "path":  "validation\\svpq\\failure-recovery\\failure-recovery-20261201-225909.log",
+        "bytes":  3139,
+        "sha256":  "3C052CC9DF9ADB23BDEA7BA338C03A11D28AA3C5DC9B703F8B79AD1DBB9116F4"
+    },
+    {
+        "path":  "validation\\svpq\\failure-recovery\\failure-recovery-20261201-230450.log",
+        "bytes":  3139,
+        "sha256":  "8D3C54DDC5AF7239C8C5F4C5200E60F543644509A7F8ADE7558100364C34B09D"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\compatibility-record.txt",
+        "bytes":  1004,
+        "sha256":  "F86F2E27B6DC297A1F00D24B7CC316BE208553445D672382C136F45499CAB565"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Component-and-PowerShell-regression-suite.stderr.log",
+        "bytes":  16277,
+        "sha256":  "448665ABF7C89EF12688ECE3ADFACE158180D3ED81F5814C2C14EB533759BF6C"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Component-and-PowerShell-regression-suite.stdout.log",
+        "bytes":  232,
+        "sha256":  "7884E85DC0FB67338D5AE507E4E89D657AEB588BF008BD97E5C768AB455421D1"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\evidence-index.json",
+        "bytes":  3854,
+        "sha256":  "6E81F041B05BD90822B02A29F6FE37BF51229B213C2926485E7B163842B8E25B"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Failure-recovery-resilience-and-restoration.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Failure-recovery-resilience-and-restoration.stdout.log",
+        "bytes":  2431,
+        "sha256":  "82F2120FA571CA553B129934C858C8426715DE2C2156E632383F99A98247A05B"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\final-svpq-run.log",
+        "bytes":  378033,
+        "sha256":  "268199E1F67B699700DD69B9FF2F6672C377C516CDC8583016BDCF44F6751DE3"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\gate-results.json",
+        "bytes":  2573,
+        "sha256":  "340197A69F278C9B001C1AEA3A702607AA4CE493A9FA5E18B13E27CB70FBD1F1"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Live-scheduler-extender-proof.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Live-scheduler-extender-proof.stdout.log",
+        "bytes":  174678,
+        "sha256":  "4EBD7ECC99B140AACAE4602765E50730774E661441486AED94D0EB50CBCDF3CA"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Outbound-blocked-offline-scheduling.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Outbound-blocked-offline-scheduling.stdout.log",
+        "bytes":  166663,
+        "sha256":  "7EEFF8017336CA4ABBAB6B9F6CEEDD669AC029D5B9F5FACE52532AE7E485C2A0"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Performance-and-security-baseline.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-224358\\Performance-and-security-baseline.stdout.log",
+        "bytes":  7865,
+        "sha256":  "48BC14D0B632F09422136E38373DC7959B834913C39D0F8DC1E75B62A6336735"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\compatibility-record.txt",
+        "bytes":  1004,
+        "sha256":  "F86F2E27B6DC297A1F00D24B7CC316BE208553445D672382C136F45499CAB565"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Component-and-PowerShell-regression-suite.stderr.log",
+        "bytes":  16277,
+        "sha256":  "6741558961A1E6CE3D8AA3CA8F6DD19C68DFAFBB5560283C41BBEC32CC44DDE6"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Component-and-PowerShell-regression-suite.stdout.log",
+        "bytes":  232,
+        "sha256":  "E7EF019725AF25EE7E6BF468CD18748264CFFACE4605FB773D2429E6B790C8EB"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\evidence-index.json",
+        "bytes":  8245,
+        "sha256":  "D99DB5EBAAAB01AC0F754A5FE12EB6212D7AA41B615F294094A5AB9FB16D61B9"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Failure-recovery-resilience-and-restoration.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Failure-recovery-resilience-and-restoration.stdout.log",
+        "bytes":  1944,
+        "sha256":  "5C4B7D3F8CF4AF45D96BAD7FDDEA6EB7FB7862C75E7B69DA07A8DFCD2AE65883"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\final-svpq-run.log",
+        "bytes":  368784,
+        "sha256":  "D9A3E8AF4942E16925BE4B42D9524BA309A5E0CEE21CE685F825BCDCE84ABCEF"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\gate-results.json",
+        "bytes":  2715,
+        "sha256":  "B841C8F19839828F4207313D48CE5E14D3B57219ADE774E8238905EE7B9A6A1F"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Live-scheduler-extender-proof.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Live-scheduler-extender-proof.stdout.log",
+        "bytes":  169398,
+        "sha256":  "86AFE1AAB7C22575940FA04320533E8E51A4E70E312E5AB92C268CE5A865371E"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Outbound-blocked-offline-scheduling.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Outbound-blocked-offline-scheduling.stdout.log",
+        "bytes":  162470,
+        "sha256":  "05AC2B089906B39D3C5B0FD02C00F56667F755E24C68759938197071C3F0105B"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Performance-and-security-baseline.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225228\\Performance-and-security-baseline.stdout.log",
+        "bytes":  7866,
+        "sha256":  "58992608F2762A268F0B23B76C8B291F3FCBEE20545491EF00FCD9C8655742DB"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\compatibility-record.txt",
+        "bytes":  1004,
+        "sha256":  "F86F2E27B6DC297A1F00D24B7CC316BE208553445D672382C136F45499CAB565"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Component-and-PowerShell-regression-suite.stderr.log",
+        "bytes":  16277,
+        "sha256":  "28026E5445D08B2F0A22D593B1442FC2592716F9F534500E96AD9D2CB1EFEECB"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Component-and-PowerShell-regression-suite.stdout.log",
+        "bytes":  232,
+        "sha256":  "4A8CD28EA852397F2CFE1F9738027B2817F7AFDA3574C79FCDC1B319ACB2EE46"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\evidence-index.json",
+        "bytes":  12636,
+        "sha256":  "F9FA9D7FC930D9F8A62CF997AE95748CA7797335BE218D3C23B6F21A4BA52792"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Failure-recovery-resilience-and-restoration.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Failure-recovery-resilience-and-restoration.stdout.log",
+        "bytes":  2431,
+        "sha256":  "721E8681DEC34E5AE413E5DC4CBD1405CF6E9559348ED469490D0571944D9D12"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\final-svpq-run.log",
+        "bytes":  364647,
+        "sha256":  "C0598B28C46F3F6E70C724FBC02B8AEBF5BF5EDBD9565856280B4A474112D612"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\gate-results.json",
+        "bytes":  2715,
+        "sha256":  "49DE3BC171E0C20FD0A469C225E33BEF3BD6A0A6FAE4E441B2A564FB554E0498"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Live-scheduler-extender-proof.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Live-scheduler-extender-proof.stdout.log",
+        "bytes":  167941,
+        "sha256":  "A374133ABD33E1B992D47DECF3B73B15AC05B1B0D51876BEBDF5F4A9C332AD83"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Outbound-blocked-offline-scheduling.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Outbound-blocked-offline-scheduling.stdout.log",
+        "bytes":  159356,
+        "sha256":  "3AE192422BDA79FAB1A1503DEDA79F2E1A03B5BDB7590EFE8592E049DA7AD3B0"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Performance-and-security-baseline.stderr.log",
+        "bytes":  0,
+        "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+        "path":  "validation\\svpq\\final-run-20261201-225829\\Performance-and-security-baseline.stdout.log",
+        "bytes":  7863,
+        "sha256":  "C787A2FD9458EC539E5630581219D1E948303E3CA9442FCE63BB0E5540429100"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-222312.log",
+        "bytes":  35917,
+        "sha256":  "B2A037EB1CE6F4A386F409F961E8EDD7F9EABE25E9298E252AF4B302B5B141FA"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-222426.log",
+        "bytes":  36332,
+        "sha256":  "043623DD30D016640BA9139B3ABDD5BF0A2862F1DA32CC2BB00B308A7489B62A"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-222558.log",
+        "bytes":  73806,
+        "sha256":  "87DA2735F6298563999497F7F1CB326D20CD509454A1605F1A683CD1DA5D29F6"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-224414.log",
+        "bytes":  169656,
+        "sha256":  "111E0A721FCDACFE0291C9674442C20A614F239594C36B370153A35A72DFC94A"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-225243.log",
+        "bytes":  165419,
+        "sha256":  "F0968C76F8EA53FC408BEF50394BC75608CD1E4BC1D2677D29DB3AE03AD704E9"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-225849.log",
+        "bytes":  162273,
+        "sha256":  "ECBBBD7EF36893DE4AFE64E0D7FA2A8969850CDD597238E3D4166CD7383E93BF"
+    },
+    {
+        "path":  "validation\\svpq\\outbound-blocked\\outbound-validation-20261201-230431.log",
+        "bytes":  160308,
+        "sha256":  "BB8A01361303D71B9F3DD2AB649D2026C13D5CC2BA9D42D95EA4D5DFA0A48729"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-results-20261201-224108.json",
+        "bytes":  5753,
+        "sha256":  "FF1808D1BEDAC6DC737C914C3C49201131C56D1E09B0188DE1079FF7D47F80B9"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-results-20261201-224541.json",
+        "bytes":  5759,
+        "sha256":  "AC7CA443507537B0CEC11ACAA4E5A8663EAD6B483EEA558B6297B6F0FF63B508"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-results-20261201-225340.json",
+        "bytes":  5760,
+        "sha256":  "76FA482D2511128DE9A563F0B231D23614F7889FE6764F45A0A218BA3A5357BD"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-results-20261201-230021.json",
+        "bytes":  5757,
+        "sha256":  "DF27EB40E74961F1061E5DBF5B8E3D00173C9E6B665DB4782BA6F9234C3C63B5"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-results-20261201-230604.json",
+        "bytes":  5764,
+        "sha256":  "0932BCDCAFDDD49F9C3B03EE58118589F4D4386E9F8A491CF76E084DA474367E"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-223642.log",
+        "bytes":  6225,
+        "sha256":  "162A8E691F48A9D854B9D4FED8E7992277A74790C265EE81A2C1D9820DD2528B"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-223805.log",
+        "bytes":  5024,
+        "sha256":  "336BB7FA0E7FBFB2B1F8AA3446D7E3188B80BE8F70323A47EDD306F95EE380F9"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-223941.log",
+        "bytes":  7105,
+        "sha256":  "4AB065025D40D29D819A3418850EE6C8AD10EA8BC21D1067C9B1FB51F590A440"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-224108.log",
+        "bytes":  8607,
+        "sha256":  "25DC7BEBE8783F101B939F4C5F63D29922E669F2466B86509FC7CD30E68820E3"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-224541.log",
+        "bytes":  8693,
+        "sha256":  "6AED6D7D5DB50A0DC58B571B42AFDA6D59B5FA7D5884212C70616F18FD71C28C"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-225340.log",
+        "bytes":  8694,
+        "sha256":  "7DF7D871591C42BEE5AC6492A557E2C842BB4740A7C9962E3BABE412C52FBAAE"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-230021.log",
+        "bytes":  8691,
+        "sha256":  "117A1E794FE1F63EB062D2521C7F7DA19B782D3A7564BDF41E8078C7581574DB"
+    },
+    {
+        "path":  "validation\\svpq\\performance-security\\performance-security-20261201-230604.log",
+        "bytes":  8697,
+        "sha256":  "3977E859B7D0642DBE5E107DA7E249C50DFCF63BAF2AACADBD2117C9C540888D"
+    }
+]

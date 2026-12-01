@@ -1,0 +1,2 @@
+﻿Control plane: chrono-part3-control-plane
+Manifest: /etc/kubernetes/manifests/kube-scheduler.yaml

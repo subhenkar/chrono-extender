@@ -1,0 +1,62 @@
+﻿[
+    {
+        "gate":  "Preflight/context safety",
+        "status":  "PASS",
+        "detail":  "Elevated; context pinned to kind-chrono-part3; repo root verified.",
+        "log":  ""
+    },
+    {
+        "gate":  "Component and PowerShell regression suite",
+        "status":  "PASS",
+        "detail":  "Completed successfully.",
+        "log":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\Component-and-PowerShell-regression-suite.stdout.log"
+    },
+    {
+        "gate":  "Helm lint and render",
+        "status":  "PASS",
+        "detail":  "helm lint passed; Deployment and Service render verified.",
+        "log":  ""
+    },
+    {
+        "gate":  "Offline bundle integrity",
+        "status":  "PASS",
+        "detail":  "Offline bundle verifier returned exit code 0.",
+        "log":  ""
+    },
+    {
+        "gate":  "Live scheduler/extender proof",
+        "status":  "PASS",
+        "detail":  "Completed successfully.",
+        "log":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\Live-scheduler-extender-proof.stdout.log"
+    },
+    {
+        "gate":  "Outbound-blocked offline scheduling",
+        "status":  "PASS",
+        "detail":  "Completed successfully.",
+        "log":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\Outbound-blocked-offline-scheduling.stdout.log"
+    },
+    {
+        "gate":  "Failure/recovery resilience and restoration",
+        "status":  "PASS",
+        "detail":  "Completed successfully.",
+        "log":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\Failure-recovery-resilience-and-restoration.stdout.log"
+    },
+    {
+        "gate":  "Performance and security baseline",
+        "status":  "PASS",
+        "detail":  "Completed successfully.",
+        "log":  "C:\\ENSUC\\chrono-extender\\validation\\svpq\\final-run-20261201-232542\\Performance-and-security-baseline.stdout.log"
+    },
+    {
+        "gate":  "Kubernetes and runtime compatibility record",
+        "status":  "PASS",
+        "detail":  "Kubernetes client/server versions captured; all nodes Ready; contract-fix image live. Compatibility claim is limited to this tested kind/Kubernetes version.",
+        "log":  ""
+    },
+    {
+        "gate":  "Evidence consolidation and release gate report",
+        "status":  "PASS",
+        "detail":  "Evidence index, SHA-256 inventory, and consolidated report generated.",
+        "log":  ""
+    }
+]

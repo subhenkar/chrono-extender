@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local backup files
+*.bak
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+

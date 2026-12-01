@@ -1,0 +1,6 @@
+apiVersion: v2
+name: placement-webhook
+description: Chrono Kubernetes GPU-cluster scheduling extender
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

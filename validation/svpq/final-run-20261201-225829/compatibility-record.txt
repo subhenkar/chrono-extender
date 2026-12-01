@@ -1,0 +1,44 @@
+﻿CLIENT:
+clientVersion:
+  buildDate: "2025-09-09T19:44:50Z"
+  compiler: gc
+  gitCommit: 93248f9ae092f571eb870b7664c534bfc7d00f03
+  gitTreeState: clean
+  gitVersion: v1.34.1
+  goVersion: go1.24.6
+  major: "1"
+  minor: "34"
+  platform: windows/amd64
+kustomizeVersion: v5.7.1
+
+
+SERVER:
+clientVersion:
+  buildDate: "2025-09-09T19:44:50Z"
+  compiler: gc
+  gitCommit: 93248f9ae092f571eb870b7664c534bfc7d00f03
+  gitTreeState: clean
+  gitVersion: v1.34.1
+  goVersion: go1.24.6
+  major: "1"
+  minor: "34"
+  platform: windows/amd64
+kustomizeVersion: v5.7.1
+serverVersion:
+  buildDate: "2025-08-27T10:09:04Z"
+  compiler: gc
+  emulationMajor: "1"
+  emulationMinor: "34"
+  gitCommit: f28b4c9efbca5c5c0af716d9f2d5702667ee8a45
+  gitTreeState: clean
+  gitVersion: v1.34.0
+  goVersion: go1.24.6
+  major: "1"
+  minCompatibilityMajor: "1"
+  minCompatibilityMinor: "33"
+  minor: "34"
+  platform: linux/amd64
+
+
+NODES: 3 Ready
+CHRONO IMAGE: chrono/placement-webhook:1.0.0-contractfix1

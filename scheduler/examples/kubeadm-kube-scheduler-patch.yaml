@@ -1,0 +1,22 @@
+# Example reference patch for /etc/kubernetes/manifests/kube-scheduler.yaml on kubeadm control-plane nodes.
+# Review and apply via your cluster change-control procedure; do not apply blindly.
+spec:
+  containers:
+    - name: kube-scheduler
+      command:
+        - kube-scheduler
+        - --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
+        - --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+        - --bind-address=127.0.0.1
+        - --kubeconfig=/etc/kubernetes/scheduler.conf
+        - --leader-elect=true
+        - --config=/etc/kubernetes/chrono-scheduler-config.yaml
+      volumeMounts:
+        - mountPath: /etc/kubernetes/chrono-scheduler-config.yaml
+          name: chrono-scheduler-config
+          readOnly: true
+  volumes:
+    - hostPath:
+        path: /etc/kubernetes/chrono-scheduler-config.yaml
+        type: File
+      name: chrono-scheduler-config
